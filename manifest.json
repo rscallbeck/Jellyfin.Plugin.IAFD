@@ -1,0 +1,11 @@
+[
+    {
+        "category": "Metadata",
+        "guid": "eb2001fb-df4c-4943-bf32-c4f5782b0989",
+        "name": "Jellyfin IAFD",
+        "description": "Metadata provider that searches IAFD first and falls back to supported source sites.",
+        "owner": "rscallbeck",
+        "overview": "Look up scene metadata from IAFD",
+        "versions": []
+    }
+]
