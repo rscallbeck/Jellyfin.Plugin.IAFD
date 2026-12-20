@@ -30,4 +30,4 @@ The renamed plugin has not been published yet. Build it locally with:
 dotnet build Jellyfin.Plugin.IAFD.sln --configuration Release
 ```
 
-For manual installation, use `Jellyfin.Plugin.IAFD/bin/Release/net8.0/Jellyfin.Plugin.IAFD.dll` and follow the [Jellyfin plugin instructions](https://jellyfin.org/docs/general/server/plugins/index.html).
+For manual installation, use `Jellyfin.Plugin.IAFD/bin/Release/net9.0/Jellyfin.Plugin.IAFD.dll` and follow the [Jellyfin plugin instructions](https://jellyfin.org/docs/general/server/plugins/index.html).

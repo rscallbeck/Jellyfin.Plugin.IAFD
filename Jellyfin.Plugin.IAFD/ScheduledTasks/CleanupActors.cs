@@ -47,7 +47,7 @@ namespace JellyfinIAFD.ScheduledTasks
 #if __EMBY__
                 peoples = this.libraryManager.GetItemPeople(item);
 #else
-                peoples = this.libraryManager.GetPeople(item);
+                peoples = this.libraryManager.GetPeople(item).ToList();
 #endif
 
                 if (peoples != null && peoples.Any())
@@ -73,7 +73,11 @@ namespace JellyfinIAFD.ScheduledTasks
 
         public IEnumerable<TaskTriggerInfo> GetDefaultTriggers()
         {
+#if __EMBY__
             yield return new TaskTriggerInfo { Type = TaskTriggerInfo.TriggerWeekly, DayOfWeek = DayOfWeek.Sunday, TimeOfDayTicks = TimeSpan.FromHours(12).Ticks };
+#else
+            yield return new TaskTriggerInfo { Type = TaskTriggerInfoType.WeeklyTrigger, DayOfWeek = DayOfWeek.Sunday, TimeOfDayTicks = TimeSpan.FromHours(12).Ticks };
+#endif
         }
     }
 }

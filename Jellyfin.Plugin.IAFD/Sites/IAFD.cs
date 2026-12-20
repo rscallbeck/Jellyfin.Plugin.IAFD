@@ -275,7 +275,11 @@ namespace JellyfinIAFD.Sites
 #else
                 person.Type = PersonKind.Actor;
 #endif
+#if __EMBY__
                 result.People.Add(person);
+#else
+                result.AddPerson(person);
+#endif
             }
 
             var directors = sceneData.SelectNodesSafe("//p[contains(@class, 'bioheading') and contains(., 'Director')]/following-sibling::p[contains(@class, 'biodata')][1]//a");
@@ -296,7 +300,11 @@ namespace JellyfinIAFD.Sites
 #else
                 director.Type = PersonKind.Director;
 #endif
+#if __EMBY__
                 result.People.Add(director);
+#else
+                result.AddPerson(director);
+#endif
             }
 
             return result;
