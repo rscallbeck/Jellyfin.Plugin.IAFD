@@ -2,7 +2,7 @@ name: Build
 on:
   push:
     branches:
-      - master
+      - main
     tags: ["v*"]
     paths:
       - Jellyfin.Plugin.IAFD/**
@@ -22,7 +22,7 @@ jobs:
 
       - uses: vimtor/action-zip@v1
         with:
-          files: Jellyfin.Plugin.IAFD/bin/Release/net8.0/Jellyfin.Plugin.IAFD.pdb Jellyfin.Plugin.IAFD/bin/Release/net8.0/Jellyfin.Plugin.IAFD.dll
+          files: Jellyfin.Plugin.IAFD/bin/Release/net9.0/Jellyfin.Plugin.IAFD.pdb Jellyfin.Plugin.IAFD/bin/Release/net9.0/Jellyfin.Plugin.IAFD.dll
           dest: Jellyfin.Plugin.IAFD.zip
 
       - uses: actions/upload-artifact@v4
